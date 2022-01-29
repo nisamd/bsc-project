@@ -17,31 +17,61 @@ for (int i = 0; i < names.size(); i++){
 }
 
 int main(){
-    int M{96}, N{96};
+    int M{0}, N{0}, C{3};
+    std::cin >> M >> N;
 
-    // cv::Mat img, img_resized;
-    // img = cv::imread("1.jpg", cv::IMREAD_COLOR);
-
-    // cv::resize(img, img_resized, cv::Size(), 0.2, 0.2, cv::INTER_AREA);
-    // std::cout << img.size() << "\n";
-    // std::cout << cv::Range(1, 3) << "\n";
-    // std::cout << img(cv::Range(0, 1), cv::Range(0, 5)) << "\n";
-    cv::Mat test_img(M, N, CV_8UC3, cv::Scalar(0, 128, 255));
-    // std::cout << test_img.size() << "\n" << test_img(cv::Range(0, M), cv::Range(0, N)) << "\n" << "\n";
-  
-    // // std::cout << img_resized[0][0] << "\n";  
-
-    Ort::Env env(ORT_LOGGING_LEVEL_WARNING, "genderage-model");
+    Ort::Env env(ORT_LOGGING_LEVEL_WARNING, "example-model-exp");
     Ort::SessionOptions sess_opts;
-    // model's name
-    std::string model_file = "./genderage.onnx";
+    std::string model_file = "scrfd_10g_bnkps.onnx";
+
     Ort::Experimental::Session sess = Ort::Experimental::Session(env, model_file, sess_opts);
 
     std::vector<std::string> input_names = sess.GetInputNames();
     std::vector<std::vector<int64_t>> input_shapes = sess.GetInputShapes();
-    std::cout << "Model's inputs names: \n";
-
+    std::cout << "Input's name and shape: \n";
+    
+    // print input name and shapes
     dataPrinter(input_names, input_shapes);
 
+    std::vector<std::string> output_names = sess.GetOutputNames();
+    std::vector<std::vector<int64_t>> output_shapes = sess.GetOutputShapes();
+    dataPrinter(output_names, output_shapes);
+    
+    auto input_shape = input_shapes[0];
+    input_shape[2] = M;
+    input_shape[3] = N;
+
+    int total_number_elements = 1;
+    for (int i = 0; i < input_shape.size(); i++){
+        total_number_elements *= input_shape[i];
+    }
+    std::cout << "total number of elements: " << total_number_elements << "\n";
+
+    std::vector<float> input_tensor_values(total_number_elements);
+    for (int i = 0; i < total_number_elements; i++){
+        input_tensor_values[i] = rand() % 255;
+    }
+    // ONNX vector of tensors
+    std::vector<Ort::Value> input_tensors;
+    input_tensors.push_back(Ort::Experimental::Value::CreateTensor<float>
+                            (input_tensor_values.data(), input_tensor_values.size(),
+                            input_shape));
+
+    assert(input_tensors[0].IsTensor() &&
+           input_tensors[0].GetTensorTypeAndShapeInfo().GetShape() == input_shape);
+
+    try{
+        auto output_tensors = sess.Run(sess.GetInputNames(), input_tensors, 
+                                       sess.GetOutputNames());
+        assert(output_tensors.size() == sess.GetOutputNames().size() &&
+               output_tensors[0].IsTensor());
+        std::cout << "Inference done! \n";
+        std::cout << output_tensors.size() << "\n"; 
+
+        std::cout << *output_tensors[0].GetTensorMutableData<float>() << "\n";
+    }
+    catch (const Ort::Exception& e){
+        std::cout << "Error: " << e.what() << "\n";
+    }
     return 0;
 }
