@@ -21,7 +21,6 @@ int main(){
     img = cv::imread("1.jpg", cv::IMREAD_COLOR);
 
     // cv::resize(img, img_resized, cv::Size(), 0.2, 0.2, cv::INTER_AREA);
-    
     std::cout << img.size() << "\n";
     // std::cout << cv::Range(1, 3) << "\n";
     std::cout << img(cv::Range(0, 1), cv::Range(0, 5)) << "\n";
