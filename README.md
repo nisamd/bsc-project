@@ -3,3 +3,5 @@
 Implementation of face detection algorithm on embedded processor using ONNX
 
 Refer to <a href="./onnx_compile.md">**this**</a> file to see how to compile and run the project.
+
+To install CUDA and CUDA toolkit, refer to <a href="./cuda_install.md">**this**</a> file.

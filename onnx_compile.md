@@ -14,7 +14,7 @@ after -L comes path to object files and after -l comes onnx library itself. This
 
 `export LD_LIBRARY_PATH=/lib:/usr/lib:/usr/local/lib:/home/nima/onnxruntime/build/Linux/RelWithDebInfo`
 
-Two first one are just default path to your libraries in Ubuntu (or any similar distro). The last one is again path to object files.
+Two first one are just default path to your libraries in Ubuntu (or any similar distro). The last one is path to dynamic library files.
 
 4) Then run `ldconfig` to config libraries. You might need to have root privileges to do this. However this step is not mandatory.
 5) Finally execute the code!
