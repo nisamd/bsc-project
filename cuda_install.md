@@ -94,7 +94,7 @@ sudo ./[path to .run file]
 
 When installation begins, first accept to the license agreement. Next, **uncheck installing NVIDIA drivers** as we have installed them before. However, it seems to me that there must not be any problem, but I'm not sure. This image is from `if-not-true-then-false` website:
 
-![alt text](https://media.if-not-true-then-false.com/2021/12/02-NVIDIA-CUDA-do-not-install-NVIDIA-drivers-11.5-ubuntu-debian-linux-mint.png "Installation window")
+![alt text](./images/2.jpg "Installation window")
 
 
 After installation finishes, run the following command to change the ownership of CUDA examples:
