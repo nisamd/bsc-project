@@ -1,8 +1,11 @@
 #include <iostream>
 #include <vector>
-#include <opencv4/opencv2/highgui.hpp>
-#include <opencv4/opencv2/imgproc.hpp>
+// #include <opencv4/opencv2/highgui.hpp>
+// #include <opencv4/opencv2/imgproc.hpp>
+#include <cassert>
 #include "/home/nima/onnxruntime/include/onnxruntime/core/session/experimental_onnxruntime_cxx_api.h"
+
+#include <array>
 
 int dataPrinter(std::vector<std::string> names, std::vector<std::vector<int64_t>> shapes){
     int total_elements = 0;
@@ -22,12 +25,19 @@ int dataPrinter(std::vector<std::string> names, std::vector<std::vector<int64_t>
 }
 
 int main(){
-    int M{0}, N{0}, C{3};
-    std::cin >> M >> N;
+    int M{640}, N{640}, C{3};
+    // std::cin >> M >> N;
+
 
     Ort::Env env(ORT_LOGGING_LEVEL_WARNING, "example-model-exp");
     Ort::SessionOptions sess_opts;
     std::string model_file = "scrfd_10g_bnkps.onnx";
+
+    auto providers = Ort::GetAvailableProviders();
+
+    std::cout << "Available providers: ";
+    // std::copy(begin(providers), end(providers), ostream_iterator<string>(std::cout    , " "));
+    std::cout << "\n";
 
     Ort::Experimental::Session sess = Ort::Experimental::Session(env, model_file, sess_opts);
 
