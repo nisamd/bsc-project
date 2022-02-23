@@ -83,8 +83,8 @@ int main(int argc, char* argv[]){
     vector<string> input_names = getModelInputNames(sess, input_num);
     vector<string> output_names = getModelOutputNames(sess, output_num);
 
-    // vectorPrinter(input_names, "input_names");
-    // vectorPrinter(output_names, "output_names");
+    vectorPrinter(input_names, "input_names");
+    vectorPrinter(output_names, "output_names");
 
     vector<int64_t> input_shape = sess.GetInputTypeInfo(0).GetTensorTypeAndShapeInfo().GetShape();
 
