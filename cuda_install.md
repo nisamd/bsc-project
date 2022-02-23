@@ -157,34 +157,3 @@ By checking this, Xorg will use INTEL driver instead of NVIDIA driver and plus y
 Have fun using CUDA!
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

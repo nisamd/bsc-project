@@ -91,29 +91,3 @@ sudo apt-get install libfreeimage3 libfreeimage-dev
 
 The last one solved my problem.
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
