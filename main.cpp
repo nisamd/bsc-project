@@ -5,7 +5,6 @@
 #include <vector>
 #include <time.h>
 #include "./onnxGPU/include/onnxruntime_cxx_api.h"
-#include "./onnxGPU/include/onnxruntime_c_api.h"
 
 using namespace std;
 
@@ -52,6 +51,7 @@ vector<string> getModelOutputNames(Ort::Session& sess, const size_t out_num){
     return output_names;
 }
 
+
 int main(int argc, char* argv[]){
     // 1 -> GPU, 0 -> CPU
     if (argc != 5){
@@ -66,16 +66,25 @@ int main(int argc, char* argv[]){
     batch_size = stoi(argv[4]);
 
     Ort::Env env(ORT_LOGGING_LEVEL_WARNING, "example-model-exp");
+    // Uncomment the following line to enable printing available providers
+    //printProviders();
     Ort::SessionOptions sess_options;
+    // sess_options.SetGraphOptimizationLevel(GraphOptimizationLevel::ORT_ENABLE_ALL);
     if (is_GPU){
         cout << "Using GPU ... \n";
         OrtStatus* status = OrtSessionOptionsAppendExecutionProvider_CUDA(sess_options, 0);
         cout << "CUDA status: " << status << "\n";    
+        // Uncomment the following to enable profiling
+        // you can use chrome://tracing to view the json file
+        // sess_options.EnableProfiling("./profiles/scrfd-gpu.json");
     }
-    else
+    else{
+        // Uncomment the following to enable profiling
+        // sess_options.EnableProfiling("./profiles/scrfd-cpu.json");
         cout << "Using CPU ... \n";
+    }
     Ort::Session sess{env, "./scrfd_10g_bnkps.onnx", sess_options};
-
+    
     const size_t input_num = sess.GetInputCount();
     const size_t output_num = sess.GetOutputCount();
 
