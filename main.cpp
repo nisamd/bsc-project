@@ -1,3 +1,7 @@
+// some predefined modes - set 1 to enable and 0 to disable
+#define USE_TENSSORRT 0
+#define ENABLE_PROFILING 0
+
 #include <iostream>
 // #include <opencv4/opencv2/highgui.hpp>
 // #include <opencv4/opencv2/imgproc.hpp>
@@ -5,6 +9,7 @@
 #include <vector>
 #include <time.h>
 #include "./onnxGPU/include/onnxruntime_cxx_api.h"
+#include "./onnxGPU/include/tensorrt_provider_factory.h"
 
 using namespace std;
 
@@ -71,16 +76,21 @@ int main(int argc, char* argv[]){
     Ort::SessionOptions sess_options;
     // sess_options.SetGraphOptimizationLevel(GraphOptimizationLevel::ORT_ENABLE_ALL);
     if (is_GPU){
-        cout << "Using GPU ... \n";
-        OrtStatus* status = OrtSessionOptionsAppendExecutionProvider_CUDA(sess_options, 0);
-        cout << "CUDA status: " << status << "\n";    
-        // Uncomment the following to enable profiling
+        Ort::ThrowOnError(OrtSessionOptionsAppendExecutionProvider_CUDA(sess_options, 0));
+        if (USE_TENSSORRT){
+            cout << "Using CUDA and Tesnsorrt \n";
+            Ort::ThrowOnError(OrtSessionOptionsAppendExecutionProvider_Tensorrt(sess_options, 0));
+        }
+        else 
+            cout << "Using CUDA ... \n";
         // you can use chrome://tracing to view the json file
-        // sess_options.EnableProfiling("./profiles/scrfd-gpu.json");
+        if (ENABLE_PROFILING)
+            sess_options.EnableProfiling("./profiles/scrfd-gpu.json");
     }
     else{
         // Uncomment the following to enable profiling
-        // sess_options.EnableProfiling("./profiles/scrfd-cpu.json");
+        if (ENABLE_PROFILING)
+            sess_options.EnableProfiling("./profiles/scrfd-cpu.json");
         cout << "Using CPU ... \n";
     }
     Ort::Session sess{env, "./scrfd_10g_bnkps.onnx", sess_options};
