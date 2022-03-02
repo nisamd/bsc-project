@@ -11,3 +11,6 @@ To install CUDA and CUDA toolkit, refer to <a href="./instructions/cuda_install.
 To install cuDNN, refer to <a href="./instructions/cuDNN_install.md">**this**</a> file.
 
 To download and config Makefile, refer to <a href="./instructions/onnx_download.md">**this**</a> file.
+
+___
+In [**this**](./Hardware-comparison.md) file, some embedded hardwares are compared with each other. 
