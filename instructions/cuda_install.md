@@ -10,6 +10,7 @@ I've installed CUDA on Ubuntu 21.04. But, for other Ubuntu version or other dist
 ```
 lspci | grep -i nvidia
 ```
+then check [this page](https://tech.amikelive.com/node-930/cuda-compatibility-of-nvidia-display-gpu-drivers/) for GPU-CUDA-Driver compatiblity. Then select proper cuda and Nvidia driver version.
 
 2\) Go to the [this page](https://developer.nvidia.com/cuda-gpus) and find your GPU model. There, you can find the compute capability of your GPU (mine is 5.0).
 
