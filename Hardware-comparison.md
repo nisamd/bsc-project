@@ -38,7 +38,7 @@ The information are gathered from the [Google Coral dev board](https://coral.ai/
 
 | Hardware | Price (USD) | Price (TOMAN) |
 | :------: | :---: | :---: |
-| Nvidia Jetson Nano 2GB | $59 | 16,061,245 (based on [this](https://bir-robotic.ir/product/%D8%A8%D8%B1%D8%AF-%D8%AA%D9%88%D8%B3%D8%B9%D9%87-%D8%AC%D8%AA%D8%B3%D8%A7%D9%86-%D9%86%D8%A7%D9%86%D9%88-jetson-nano-%D9%85%D8%AD%D8%B5%D9%88%D9%84-%D8%A7%D9%86%D9%88%DB%8C%D8%AF%DB%8C%D8%A7/)|
+| Nvidia Jetson Nano 2GB | $59 | 5,178,000 (based on [this](https://esys.ir/Product_Detail.aspx?Type=2&Id=1622))|
 | Intel compute stick 2 | $99 | 5,320,754 (based on [this](https://bir-robotic.ir/product/%DA%A9%DB%8C%D8%AA-%D9%87%D9%88%D8%B4-%D9%85%D8%B5%D9%86%D9%88%D8%B9%DB%8C-intel-neural-compute-stick-2/)) 
 | Google Coral dev Borad | $129 | 8,751,400 (based on [this](https://esys.ir/Product_Detail.aspx?Type=3&Id=1657)) 
 

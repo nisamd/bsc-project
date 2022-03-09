@@ -8,8 +8,10 @@
 #include <string>
 #include <vector>
 #include <time.h>
-#include "./onnxGPU/include/onnxruntime_cxx_api.h"
-#include "./onnxGPU/include/tensorrt_provider_factory.h"
+// must specify library header file path with -I flag and object file path with -L flag and 
+// object file name with -l (-lonnxruntime). These are all done in the Makefile
+#include <include/onnxruntime_cxx_api.h>
+#include <include/tensorrt_provider_factory.h>
 
 using namespace std;
 
