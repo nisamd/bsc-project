@@ -9,7 +9,7 @@
 #include <vector>
 #include <time.h>
 // must specify library header file path with -I flag and object file path with -L flag and 
-// object file name with -l (-lonnxruntime). These are all done in the Makefile
+// object file name with -l (-lonnxruntime). These are all done in the M
 #include <include/onnxruntime_cxx_api.h>
 #include <include/tensorrt_provider_factory.h>
 
