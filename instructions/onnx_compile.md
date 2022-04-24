@@ -1,3 +1,40 @@
+# Compiling ONNX runtime on Jetson
+All instructions are derived from [onnxruntime build process](https://onnxruntime.ai/docs/build/eps.html#nvidia-jetson-tx1tx2nanoxavier). Here I summarize the steps and add some comments.
+
+1. Clone the ONNX Runtime repo on the Jetson host
+```
+git clone --recursive https://github.com/microsoft/onnxruntime
+```
+
+2. Make sure you have installed Cmake on the Jetson host. Use cmake below 3.20 version (I used 3.19.3). Jetson doesn't have cmake above 3.18 version in its repository so you have to install manually. Refer to [this website](https://cmake.org/download/) to download cmake and then head over to older releases section.
+
+3. Then install prequisites on the Jetson host. Use the following command:
+```
+sudo apt install -y --no-install-recommends \
+build-essential software-properties-common libopenblas-dev \
+libpython3.6-dev python3-pip python3-dev python3-setuptools python3-wheel
+```
+
+4. Now change your shell to superuser shell. In Jetson use `sudo -i` command.
+
+5. Cmake can’t automatically find the correct nvcc if it’s not in the PATH.
+```
+export CUDACXX="/usr/local/cuda/bin/nvcc"
+```
+
+6. Also install protoc. I guess it's essential to compile ONNX correctly. 
+```
+sudo apt install protobuf-compiler
+```
+
+7. Finally run this command to build and install ONNX Runtime:
+```
+./build.sh --config Release --update --build --parallel --build_wheel --build_shared_lib --use_cuda --cuda_home /usr/local/cuda --cudnn_home /usr/lib/aarch64-linux-gnu
+```
+
+Don't forget to add `--build_shared_lib` command. Otherwise Cmake wouldn't produce shared library to be used to link with your code.
+
+
 # Compiling C++ with ONNX runtime library
 
 To compile cpp files using onnx these steps must be taken:
@@ -33,3 +70,4 @@ Two first one are just default path to your libraries in Ubuntu (or any similar 
 Based on the way you installed opencv on your system, you might need to use `opencv` or `opencv4` in the end of the command. Make sure that you have written ` symbol (backtick). You can find it usually on the top left of your keyboard (near key 1).
 
 4. Finally execute the code!
+
